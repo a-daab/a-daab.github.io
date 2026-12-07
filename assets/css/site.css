@@ -736,7 +736,6 @@ table.plain tr:nth-child(even) td{background:var(--orange-tint)}
 /* Long banner title that wraps onto two lines so it can be set much larger (Become a Technical Ally) */
 .banner-title--wrap{white-space:normal;text-wrap:balance;font-size:clamp(3.5rem,5.68vw,11rem);line-height:1.05}
 @media (max-width:760px){.banner-title--wrap{font-size:clamp(1.6rem,9.7vw,3.5rem)}}
-.page-become-a-technical-ally .sec--banner .statement.banner-sub{max-width:min(40em,100%);font-size:clamp(1.5rem,1.4rem + .2vw,1.575rem);text-wrap:balance}
 
 /* ---------- How It Works: the web ---------- */
 .web-sec{padding-top:clamp(56px,7vw,96px)}
@@ -762,6 +761,9 @@ table.plain tr:nth-child(even) td{background:var(--orange-tint)}
 
 /* A longer sentence under a banner title: wide, and balanced across two or three lines */
 .sec--banner .statement.banner-wide-text{max-width:min(44em,100%);text-wrap:balance}
+
+/* Shared large banner: wrapping title plus a sub-line at 1.5x the old size (Technical Ally, How it works, Supply Chain, TransparaTrade, End Modern Slavery Now!, Our Story) */
+.sec--banner .statement.banner-sub--lg,.sec--banner .lede.banner-sub--lg{max-width:min(40em,100%);font-size:clamp(1.5rem,1.4rem + .2vw,1.575rem);text-wrap:balance}
 
 /* Layering: orange sections sit slightly above the white ones, with a light shadow above and below */
 .sec--orange{z-index:1;box-shadow:0 -8px 22px -10px rgba(70,30,0,.3),0 12px 26px -10px rgba(70,30,0,.3)}
