@@ -830,8 +830,8 @@ table.plain tr:nth-child(even) td{background:var(--orange-tint)}
 .aisle__line.is-live a{pointer-events:auto}
 .aisle__line a:hover,.aisle__line a:focus-visible{color:var(--orange-deep)}
 .aisle__line strong{font-weight:700}
-.aisle__svg .ai-struct{stroke-width:1;opacity:.55}
-.aisle__svg .ai-out{stroke-width:1;opacity:.8}
+.aisle__svg .ai-struct{stroke-width:1;opacity:.4}
+.aisle__svg .ai-out{stroke-width:1.2;opacity:.9}
 .aisle__svg .ai-in{stroke-width:.6;opacity:.5}
 .aisle__svg .ai-q{stroke-width:1.2}
 .aisle__svg .ai-struct,.aisle__svg .ai-out,.aisle__svg .ai-in,.aisle__svg .ai-q{vector-effect:non-scaling-stroke;fill:none}
