@@ -32,10 +32,10 @@
   }
   var items = [];
   [-1, 1].forEach(function (w) {
-    for (var r = 0; r < 3; r++) for (var i = 0; i < N; i++) items.push(mkItem({ w: w, r: r, i: i, kind: Math.floor(rnd() * 6) }));
+    for (var r = 0; r < 3; r++) for (var i = 0; i < N; i++) { var gap = rnd() < .5; var m = mkItem({ w: w, r: r, i: i, kind: [0, 1, 3][Math.floor(rnd() * 3)] }); if (!gap) items.push(m); }
   });
   var backItems = [];
-  for (var rr = 0; rr < 3; rr++) for (var cc = 0; cc < 5; cc++) backItems.push(mkItem({ r: rr, c: cc, kind: Math.floor(rnd() * 6) }));
+  for (var rr = 0; rr < 3; rr++) for (var cc = 0; cc < 5; cc++) { var bm = mkItem({ r: rr, c: cc, kind: 0 }); if (rr === 1 && cc % 2 === 0) backItems.push(bm); }
 
   /* the question mark, in a unit box */
   var Q = [[.30, .28], [.33, .17], [.42, .11], [.52, .10], [.62, .14], [.68, .24], [.65, .34], [.55, .43], [.50, .52], [.50, .60]];
@@ -96,6 +96,7 @@
       inn = seg(F, [.5, 0], [.5, .22]) + poly(F, [[.12, .4], [.88, .4], [.88, .86], [.12, .86]]);
       label = [.18, .43, .82, .83];
     }
+    inn = '';                                                               /* plain silhouettes: no inner detail */
     if (px >= minH) {
       var lw = label[2] - label[0], lh = label[3] - label[1];
       for (k = 0; k < Q.length; k++) {
@@ -126,7 +127,7 @@
       var cw = (bx1 - bx0) / 5, x0 = bx0 + b.c * cw + cw * (1 - b.wf) / 2, x1 = bx0 + (b.c + 1) * cw - cw * (1 - b.wf) / 2;
       var hb = SHELVES[b.r] + .02, ht = hb + b.hf * .58;
       var F = face(x0, Y(ht, sb), Y(hb, sb), x1, Y(ht, sb), Y(hb, sb));
-      var r = product(F, b.kind, Y(hb, sb) - Y(ht, sb), 9);
+      var r = product(F, b.kind, Y(hb, sb) - Y(ht, sb), 16);
       po += r[0]; pi += r[1]; pq += r[2];
     });
 
@@ -135,13 +136,13 @@
     for (var w = -1; w <= 1; w += 2) {
       for (k = 0; k < SHELVES.length; k++) st += 'M' + pt(X(w, s0), Y(SHELVES[k], s0)) + 'L' + pt(X(w, sN), Y(SHELVES[k], sN));
       st += 'M' + pt(X(w, s0), Y(0, s0)) + 'L' + pt(X(w, sN), Y(0, sN));
-      for (i = 0; i <= N; i += 4) {
+      for (i = 0; i <= N; i += 99) {
         var si = S(D0 + CELL * i);
         st += 'M' + pt(X(w, si), Y(0, si)) + 'L' + pt(X(w, si), Y(SHELVES[3], si));
       }
     }
     /* floor tile seams */
-    for (i = 0; i <= N; i++) {
+    for (i = 0; i <= N; i += 6) {
       var sf = S(D0 + CELL * i);
       st += 'M' + pt(X(-1, sf), Y(0, sf)) + 'L' + pt(X(1, sf), Y(0, sf));
     }
@@ -153,8 +154,8 @@
       var hb2 = SHELVES[it.r] + .02, ht2 = hb2 + it.hf * .58;
       var F2 = face(X(it.w, s1), Y(ht2, s1), Y(hb2, s1), X(it.w, s2), Y(ht2, s2), Y(hb2, s2));
       var pxH = Y(hb2, s2) - Y(ht2, s2);
-      if (pxH < 2.5) continue;
-      var r2 = product(F2, it.kind, pxH, 11);
+      if (pxH < 22) continue;                                      /* too small to read: leave the shelf bare */
+      var r2 = product(F2, it.kind, pxH, 60);
       po += r2[0]; pi += r2[1]; pq += r2[2];
     }
     pStruct.setAttribute('d', st); pOut.setAttribute('d', po); pIn.setAttribute('d', pi); pQ.setAttribute('d', pq);
