@@ -735,7 +735,7 @@ table.plain tr:nth-child(even) td{background:var(--orange-tint)}
 .sec--banner .statement.banner-sub{font-size:clamp(1.05rem,.9rem + .8vw,1.35rem)}
 /* Long banner title that wraps onto two lines so it can be set much larger (Become a Technical Ally) */
 .banner-title--wrap{white-space:normal;text-wrap:balance;font-size:clamp(3.5rem,5.68vw,11rem);line-height:1.05}
-@media (max-width:760px){.banner-title--wrap{font-size:3.5rem}}
+@media (max-width:760px){.banner-title--wrap{font-size:clamp(1.6rem,9.7vw,3.5rem)}}
 .page-become-a-technical-ally .sec--banner .statement.banner-sub{max-width:min(40em,100%);font-size:clamp(.9rem,.8rem + .4vw,1.05rem);text-wrap:balance}
 
 /* ---------- How It Works: the web ---------- */
