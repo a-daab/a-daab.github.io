@@ -1272,7 +1272,7 @@ def chain():
 # ---------------------------------------------------------------- two hands reaching for each other (home, "How it's made")
 def reach():
     """Two different hands, one per file so the page can move them: the artisan's reaches down (bangles, a mehndi palm, a chain of
-    diamonds along the forearm); the consumer's reaches up (a plain hand from a buttoned cuff). Both are drawn on a 180 x 800
+    diamonds along the forearm); the consumer's reaches up (a plain hand from a fitted athletic sleeve). Both are drawn on a 180 x 800
     field with the middle fingertip 10 units from the near end and the forearm running off the far end."""
     write("reach-down", (180, 800), '<g transform="translate(116 644) rotate(180)">' + hand_up(0, 0, 0, arm=660) + '</g>')
     pts = [(-29, 96), (-35, 14), (-39, -38), (-40, -70), (-37, -98), (-29, -107), (-21, -98), (-19, -74),
@@ -1284,11 +1284,14 @@ def reach():
         g.append(line(x - 7, y, x + 7, y + 1, w=1.2))
     g.append(path([(-30, -30), (-8, -40), (16, -34), (34, -44)], w=1.3, a=.4))
     g.append(path([(-26, -8), (-4, -16), (10, 4), (12, 34)], w=1.3, a=.4))
-    # a shirt cuff with one button, then a plain sleeve with a long fold
-    g.append(f'<path d="M-40 96H40V136H-40Z" stroke-width="3"/>')
-    g.append(line(-40, 106, 40, 106, w=1.2)); g.append(circle(22, 121, 4.5, w=1.6))
-    g.append(path([(-36, 136), (-40, 360), (-37, 660)], w=3.2, a=.8)); g.append(path([(36, 136), (40, 360), (37, 660)], w=3.2, a=.8))
-    g.append(path([(-12, 150), (-16, 380), (-13, 660)], w=1.2, a=.6)); g.append(path([(-30, 150), (-22, 164), (-27, 182)], w=1.2, a=.3))
+    # an athletic long-sleeve top: a snug ribbed cuff, then a fitted sleeve with two bands and a simple row of small chevrons
+    g.append('<path d="M-40 96H40V126H-40Z" stroke-width="3"/>')
+    for x in range(-30, 40, 10):
+        g.append(line(x, 100, x, 122, w=1.2))
+    g.append(path([(-38, 126), (-40, 360), (-37, 660)], w=3.2, a=.8)); g.append(path([(38, 126), (40, 360), (37, 660)], w=3.2, a=.8))
+    g.append(line(-38, 146, 38, 146, w=1.6)); g.append(line(-38, 154, 38, 154, w=1.6))
+    for yy in range(190, 650, 44):
+        g.append(path([(-14, yy), (0, yy + 12), (14, yy)], w=1.6, a=.4))
     write("reach-up", (180, 800), f'<g transform="translate(64 156)">{"".join(g)}</g>')
 
 
