@@ -1272,7 +1272,7 @@ def chain():
 # ---------------------------------------------------------------- two hands reaching for each other (home, "How it's made")
 def reach():
     """Two different hands, one per file so the page can move them: the artisan's reaches down (bangles, a mehndi palm, a chain of
-    diamonds along the forearm); the consumer's reaches up (a plain hand from a fitted athletic sleeve). Both are drawn on a 180 x 800
+    diamonds along the forearm); the consumer's reaches up (a plain hand from a sleek fitted athletic sleeve). Both are drawn on a 180 x 800
     field with the middle fingertip 10 units from the near end and the forearm running off the far end."""
     write("reach-down", (180, 800), '<g transform="translate(116 644) rotate(180)">' + hand_up(0, 0, 0, arm=660) + '</g>')
     pts = [(-29, 96), (-35, 14), (-39, -38), (-40, -70), (-37, -98), (-29, -107), (-21, -98), (-19, -74),
@@ -1284,14 +1284,14 @@ def reach():
         g.append(line(x - 7, y, x + 7, y + 1, w=1.2))
     g.append(path([(-30, -30), (-8, -40), (16, -34), (34, -44)], w=1.3, a=.4))
     g.append(path([(-26, -8), (-4, -16), (10, 4), (12, 34)], w=1.3, a=.4))
-    # an athletic long-sleeve top: a snug ribbed cuff, then a fitted sleeve with two bands and a simple row of small chevrons
-    g.append('<path d="M-40 96H40V126H-40Z" stroke-width="3"/>')
-    for x in range(-30, 40, 10):
-        g.append(line(x, 100, x, 122, w=1.2))
-    g.append(path([(-38, 126), (-40, 360), (-37, 660)], w=3.2, a=.8)); g.append(path([(38, 126), (40, 360), (37, 660)], w=3.2, a=.8))
-    g.append(line(-38, 146, 38, 146, w=1.6)); g.append(line(-38, 154, 38, 154, w=1.6))
-    for yy in range(190, 650, 44):
-        g.append(path([(-14, yy), (0, yy + 12), (14, yy)], w=1.6, a=.4))
+    # a fitted performance long-sleeve: a ruched (gathered) wrist, then staggered small lotus-dot rosettes down a slim sleeve
+    for yy in (100, 112, 124):
+        g.append(path([(-30, yy), (0, yy + 6), (30, yy)], w=1.6, a=.3))
+    g.append(path([(-31, 128), (-32, 360), (-29, 660)], w=3.2, a=.8)); g.append(path([(31, 128), (32, 360), (29, 660)], w=3.2, a=.8))
+    for row, yy in enumerate(range(170, 650, 52)):
+        for xx in ((-13, 13) if row % 2 == 0 else (0,)):
+            g.append(circle(xx, yy, 7, w=1.4)); g.append(dotpath([(xx, yy)], w=3))
+            g.append(dotpath([(xx + 14 * math.cos(k * math.pi / 3 + .3), yy + 14 * math.sin(k * math.pi / 3 + .3)) for k in range(6)], w=2))
     write("reach-up", (180, 800), f'<g transform="translate(64 156)">{"".join(g)}</g>')
 
 
@@ -1863,9 +1863,13 @@ def picto(i, cx, cy):
     elif i == 3:                                                  # a ring of running stitches around a cross-stitch
         g.append(f'<path d="' + "".join(f"M{cx + 28 * math.cos(a):.0f} {cy + 28 * math.sin(a):.0f}l{-5 * math.sin(a):.0f} {5 * math.cos(a):.0f}" for a in [k * math.pi / 8 for k in range(16)]) + '" stroke-width="2.2"/>')
         g.append(f'<path d="M{cx - 11} {cy - 11}l22 22M{cx + 11} {cy - 11}l-22 22" stroke-width="2.4"/>' + dotpath([(cx, cy - 20), (cx, cy + 20), (cx - 20, cy), (cx + 20, cy)], w=3))
-    else:                                                         # a home
-        g.append(f'<path d="M{cx - 26} {cy + 24}V{cy - 4}H{cx + 26}V{cy + 24}Z" stroke-width="2.2"/><path d="M{cx - 34} {cy - 4}L{cx - 14} {cy - 24}H{cx + 14}L{cx + 34} {cy - 4}Z" stroke-width="2.2"/>')
-        g.append(f'<path d="M{cx - 6} {cy + 24}v-14h12v14" stroke-width="1.8"/><path d="M{cx - 22} {cy + 2}h10v8h-10zM{cx + 12} {cy + 2}h10v8h-10z" stroke-width="1.4"/>' + dotpath([(cx, cy - 14)], w=3))
+    else:                                                         # a delivery truck: cargo box, cab, two wheels, a bundle in the box
+        g.append(f'<path d="M{cx - 36} {cy + 10}V{cy - 20}H{cx + 6}V{cy + 10}" stroke-width="2.2"/>')
+        g.append(f'<path d="M{cx + 6} {cy - 10}H{cx + 20}L{cx + 34} {cy + 2}V{cy + 10}H{cx - 36}" stroke-width="2.2"/>')
+        g.append(f'<path d="M{cx + 12} {cy - 5}H{cx + 19}L{cx + 27} {cy + 3}H{cx + 12}Z" stroke-width="1.4"/>')
+        g.append(f'<path d="M{cx - 28} {cy - 10}h26M{cx - 28} {cy - 2}h26" stroke-width="1.2"/>' + dotpath([(cx - 15, cy - 15)], w=3))
+        for wx in (cx - 20, cx + 20):
+            g.append(circle(wx, cy + 14, 7, w=2.2)); g.append(dotpath([(wx, cy + 14)], w=3))
     return "".join(g)
 
 
