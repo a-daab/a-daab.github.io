@@ -69,7 +69,7 @@
   function seg(F, a, b) { var p = F(a[0], a[1]), q = F(b[0], b[1]); return 'M' + pt(p[0], p[1]) + 'L' + pt(q[0], q[1]); }
 
   /* draws one product and its question mark; returns [outline, inner, question] path data. `label` is the unit box [u0, v0, u1, v1] the question mark sits in */
-  function product(F, kind, px, minH) {
+  function product(F, kind, px, minH, flip) {
     var out = '', inn = '', label = [.2, .3, .8, .8], q = '', k;
     if (kind === 0) {                                                       /* cereal box: flap, a window with the label */
       out = poly(F, [[0, 0], [1, 0], [1, 1], [0, 1]]);
@@ -100,11 +100,13 @@
     if (px >= minH) {
       var lw = label[2] - label[0], lh = label[3] - label[1];
       for (k = 0; k < Q.length; k++) {
-        var p = F(label[0] + lw * (.2 + Q[k][0] * .6), label[1] + lh * (Q[k][1] / .85) * .9);
+        var qu = flip ? 1 - Q[k][0] : Q[k][0];
+        var p = F(label[0] + lw * (.2 + qu * .6), label[1] + lh * (Q[k][1] / .85) * .9);
         q += (k ? 'L' : 'M') + pt(p[0], p[1]);
       }
       for (k = 0; k < DOT.length; k++) {
-        var p2 = F(label[0] + lw * (.2 + DOT[k][0] * .6), label[1] + lh * (DOT[k][1] / .85) * .9);
+        var du = flip ? 1 - DOT[k][0] : DOT[k][0];
+        var p2 = F(label[0] + lw * (.2 + du * .6), label[1] + lh * (DOT[k][1] / .85) * .9);
         q += (k ? 'L' : 'M') + pt(p2[0], p2[1]);
       }
       q += 'Z';
@@ -155,7 +157,7 @@
       var F2 = face(X(it.w, s1), Y(ht2, s1), Y(hb2, s1), X(it.w, s2), Y(ht2, s2), Y(hb2, s2));
       var pxH = Y(hb2, s2) - Y(ht2, s2);
       if (pxH < 22) continue;                                      /* too small to read: leave the shelf bare */
-      var r2 = product(F2, it.kind, pxH, 60);
+      var r2 = product(F2, it.kind, pxH, 60, it.w === 1);
       po += r2[0]; pi += r2[1]; pq += r2[2];
     }
     pStruct.setAttribute('d', st); pOut.setAttribute('d', po); pIn.setAttribute('d', pi); pQ.setAttribute('d', pq);

@@ -862,7 +862,7 @@ table.plain tr:nth-child(even) td{background:var(--orange-tint)}
 /* TransparaTrade "Why transparency": tighter space above and below (the stitched-divider allowance is not needed here) */
 #mission.sec{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
 /* TransparaTrade: "What would transparency actually look like?" - white type over a translucent QR-code texture */
-.look{padding-top:clamp(88px,12vw,170px);padding-bottom:clamp(88px,12vw,170px)}
+.look{padding-top:clamp(75px,10.2vw,145px);padding-bottom:clamp(75px,10.2vw,145px)}
 .look .qr-tex{position:absolute;inset:0;width:100%;height:100%;color:#fff;opacity:.13;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 75% 90% at 50% 50%,#000 35%,rgba(0,0,0,.45) 100%);mask-image:radial-gradient(ellipse 75% 90% at 50% 50%,#000 35%,rgba(0,0,0,.45) 100%)}
 .look .wrap{text-align:center}
 .look__title{margin:0 auto;max-width:18em;font-weight:300;font-size:clamp(2rem,1rem + 4vw,4.2rem);line-height:1.12;color:#fff;text-wrap:balance;text-shadow:0 2px 3px rgba(90,35,0,.2),0 6px 18px rgba(90,35,0,.16)}
