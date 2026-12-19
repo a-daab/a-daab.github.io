@@ -965,3 +965,6 @@ form[data-form="petition"] .check{margin-bottom:3.8rem}
 .page-shop #studios.sec{padding-top:clamp(56px,7vw,100px);padding-bottom:clamp(56px,7vw,100px)}
 @media (max-width:760px){.page-shop-wholesale .banner-title--xl{font-size:2rem}}
 .page-shop-wholesale .sec--banner .statement.banner-sub{max-width:min(33em,100%);text-wrap:balance}
+/* Wholesale & Studios: more orange above and below the heading, less white above the intro */
+.page-shop-wholesale .sec--banner{padding-top:calc(var(--header-h) + clamp(59px,8vw,106px));padding-bottom:calc(6.5vw + 28px + clamp(30px,4vw,56px))}
+.page-shop-wholesale .sec--banner + .sec{padding-top:clamp(28px,4vw,56px)}
