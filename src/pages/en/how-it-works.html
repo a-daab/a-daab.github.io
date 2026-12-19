@@ -14,19 +14,19 @@
     {"id": "delivery", "label": "Delivery"}
   ],
   "edges": [
-    ["consumer", "artisan", "The consumer’s pre-purchase is what opens up one artisan’s production opportunity. The aim is to connect one consumer with one individual artisan."],
-    ["consumer", "materials", "Each pre-purchase helps provide the working capital to organize the hemp yarn, reclaimed fabric and other materials before production begins."],
+    ["consumer", "artisan", "The consumer’s pre-purchase is what opens up one artisan’s production opportunity. Through this, a direct relationship is built between the consumer and artisan that can’t exist in mass production."],
+    ["consumer", "materials", "Natural and reclaimed materials help consumers stay spiritually aligned in their yoga and meditation practice."],
     ["consumer", "production", "Production starts after a consumer pre-purchases, so YOGAMATY is not made in bulk in advance and then pushed to market."],
-    ["consumer", "fair", "The consumer is buying a product, not making a donation or a loan. The purchase is meant to support fair exchange, and the amount paid for each stage will be published per hour in local currency."],
+    ["consumer", "fair", "The consumer is supporting artisan wellbeing by purchasing a product, not making a donation or loan. The purchase supports fair exchange, and the amount paid for each stage will be published per hour in local currency alongside number of hours worked."],
     ["consumer", "delivery", "We hope to deliver within 60 days of the pre-purchase. That is a proposed target, not yet a guarantee."],
     ["artisan", "materials", "Materials reach each independent artisan as a raw-materials kit of hemp yarn and reclaimed sari fabric."],
     ["artisan", "production", "The artisan weaves the YOGAMATY on a traditional handloom. The intention is that women can work independently, including from home."],
     ["artisan", "fair", "Fair exchange recognizes the artisan’s knowledge, labor, skill, and humanity. We work with artisans to determine a living income level that allows them to access seven key human rights: food, water, nature, housing, healthcare, education, and technology."],
     ["artisan", "delivery", "Finished pieces travel from the artisan back for inspection, finishing, and quality control before they are packed and shipped."],
-    ["materials", "production", "Hemp yarn and reclaimed sari fabric are what the handloom turns into the finished piece. About 38.5% of the primary textile input by weight is reclaimed sari."],
-    ["materials", "fair", "Fair exchange reaches back to everyone behind the materials: the farmers who grow hemp, the people who process and spin the fibre, and those who recover and prepare discarded saris."],
+    ["materials", "production", "Hemp yarn and reclaimed saris are woven together in the production stage to create YOGAMATY."],
+    ["materials", "fair", "Fair exchange reaches back to everyone behind the materials: the farmers who grow hemp, the people who process and spin the yarn, and those who recover and prepare discarded saris."],
     ["materials", "delivery", "Materials are delivered to each artisan and finished pieces come back. As TransparaTrade technology develops, these movements will become verified records."],
-    ["production", "fair", "Each production stage is paid and documented. What each stage was paid will be published per hour in local currency, or we publish who verified it and how."],
+    ["production", "fair", "Everyone involved in a production stage is paid a living income. The TransparaTrade system collects and verifies this data, making it available for consumers to view."],
     ["production", "delivery", "After weaving, the piece is collected for inspection, finishing and quality control, then packaged and prepared for international shipment."],
     ["fair", "delivery", "Fair exchange does not end at the loom. The people who coordinate production, transportation, technology, and distribution are among the contributions the TransparaTrade system will document."]
   ]
@@ -51,4 +51,4 @@
   <script type="application/json" id="web-data">{{ web_data | tojson }}</script>
 </section>
 {% endblock %}
-{% block scripts %}<script src="/assets/js/web.js?v=8" defer></script>{% endblock %}
+{% block scripts %}<script src="/assets/js/web.js?v=9" defer></script>{% endblock %}
