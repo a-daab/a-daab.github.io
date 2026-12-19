@@ -746,7 +746,7 @@ table.plain tr:nth-child(even) td{background:var(--orange-tint)}
 @media (hover:none){.web-hint--hover{display:none}.web-hint--tap{display:inline}}
 .web{position:relative;max-width:1000px;margin:0 auto}
 .web-svg{display:block;width:100%;height:auto;overflow:visible;font-family:inherit;color:var(--orange)}
-.web-edge{fill:none;stroke:var(--orange);stroke-opacity:.34;stroke-width:1px;vector-effect:non-scaling-stroke;pointer-events:none;transition:stroke-width .15s,stroke-opacity .15s}
+.web-edge{fill:none;stroke:var(--orange);stroke-opacity:.34;stroke-width:1px;stroke-dasharray:3 4;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none;transition:stroke-width .15s,stroke-opacity .15s}
 .web-edge.is-on{stroke-opacity:1;stroke-width:2px}
 .web-hit{fill:none;stroke:transparent;stroke-width:26;cursor:help;outline:none}
 .web-hit:focus-visible + *,.web-link:has(.web-hit:focus-visible) .web-edge{stroke-opacity:1;stroke-width:2px}

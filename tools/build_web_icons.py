@@ -34,10 +34,10 @@ hand = smooth([(TX + x * SC, TY + y * SC) for x, y in HAND])
 
 ICONS = {
     "consumer": '<path d="M6 8.5h12l-1 11.5H7z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/>',
-    "artisan": f'<path d="{hand}" stroke-width="1"/><path d="M7.6 23h5.6" stroke-width="1"/>',
+    "artisan": f'<path d="{hand}" stroke-width="1"/>',
     # a spool: flanges, four turns of thread, and a loose end trailing out over the edge
     "materials": '<path d="M7 4h10M7 20h10"/><path d="M9 4v16M15 4v16"/><path d="M9 7.2l6 2M9 10.4l6 2M9 13.6l6 2M9 16.8l6 2" opacity=".8"/>'
-                 '<path d="M15 18.8c3 .2 5 1.2 5 2.8 0 1.5-1.7 1.9-2.8 1"/>',
+                 '<path d="M15 18.8c2.5 1 4.3 2.6 4.2 4.5"/>',
     "production": '<path d="M5 19.2L17.2 6.8"/><ellipse cx="17.9" cy="6.1" rx="1.3" ry=".65" transform="rotate(-45 17.9 6.1)"/><path d="M19 5c3-1.2 3.4 2.4.6 3.4-2.6 1-1.4 3.6 1 4.6"/>',
     "fair": '<path d="M12 4v16M7 20h10M5 7.5h14"/><path d="M5 7.5l-2.6 6.2a3.1 3.1 0 0 0 5.2 0z"/><path d="M19 7.5l-2.6 6.2a3.1 3.1 0 0 0 5.2 0z"/>',
     "delivery": '<path d="M3 7h11v9.5H3z"/><path d="M14 10h4l3 3v3.5h-7"/><circle cx="7.3" cy="18.6" r="1.7"/><circle cx="17.2" cy="18.6" r="1.7"/>',
