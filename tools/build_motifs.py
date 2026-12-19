@@ -1863,9 +1863,13 @@ def picto(i, cx, cy):
     elif i == 3:                                                  # a ring of running stitches around a cross-stitch
         g.append(f'<path d="' + "".join(f"M{cx + 28 * math.cos(a):.0f} {cy + 28 * math.sin(a):.0f}l{-5 * math.sin(a):.0f} {5 * math.cos(a):.0f}" for a in [k * math.pi / 8 for k in range(16)]) + '" stroke-width="2.2"/>')
         g.append(f'<path d="M{cx - 11} {cy - 11}l22 22M{cx + 11} {cy - 11}l-22 22" stroke-width="2.4"/>' + dotpath([(cx, cy - 20), (cx, cy + 20), (cx - 20, cy), (cx + 20, cy)], w=3))
-    else:                                                         # a home
-        g.append(f'<path d="M{cx - 26} {cy + 24}V{cy - 4}H{cx + 26}V{cy + 24}Z" stroke-width="2.2"/><path d="M{cx - 34} {cy - 4}L{cx - 14} {cy - 24}H{cx + 14}L{cx + 34} {cy - 4}Z" stroke-width="2.2"/>')
-        g.append(f'<path d="M{cx - 6} {cy + 24}v-14h12v14" stroke-width="1.8"/><path d="M{cx - 22} {cy + 2}h10v8h-10zM{cx + 12} {cy + 2}h10v8h-10z" stroke-width="1.4"/>' + dotpath([(cx, cy - 14)], w=3))
+    else:                                                         # a delivery truck: cargo box, cab, two wheels, a bundle in the box
+        g.append(f'<path d="M{cx - 36} {cy + 10}V{cy - 20}H{cx + 6}V{cy + 10}" stroke-width="2.2"/>')
+        g.append(f'<path d="M{cx + 6} {cy - 10}H{cx + 20}L{cx + 34} {cy + 2}V{cy + 10}H{cx - 36}" stroke-width="2.2"/>')
+        g.append(f'<path d="M{cx + 12} {cy - 5}H{cx + 19}L{cx + 27} {cy + 3}H{cx + 12}Z" stroke-width="1.4"/>')
+        g.append(f'<path d="M{cx - 28} {cy - 10}h26M{cx - 28} {cy - 2}h26" stroke-width="1.2"/>' + dotpath([(cx - 15, cy - 15)], w=3))
+        for wx in (cx - 20, cx + 20):
+            g.append(circle(wx, cy + 14, 7, w=2.2)); g.append(dotpath([(wx, cy + 14)], w=3))
     return "".join(g)
 
 
