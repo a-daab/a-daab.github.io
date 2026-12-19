@@ -973,3 +973,5 @@ form[data-form="petition"] .check{margin-bottom:3.8rem}
 /* Wholesale & Studios: more orange above and below the heading, less white above the intro */
 .page-shop-wholesale .sec--banner{padding-top:calc(var(--header-h) + clamp(59px,8vw,106px));padding-bottom:calc(6.5vw + 28px + clamp(30px,4vw,56px))}
 .page-shop-wholesale .sec--banner + .sec{padding-top:clamp(28px,4vw,56px)}
+/* How It Works: more orange above and below the banner heading */
+.page-how-it-works .sec--banner{padding-top:calc(var(--header-h) + clamp(59px,8vw,106px));padding-bottom:calc(6.5vw + 28px + clamp(30px,4vw,56px))}
