@@ -1284,12 +1284,14 @@ def reach():
         g.append(line(x - 7, y, x + 7, y + 1, w=1.2))
     g.append(path([(-30, -30), (-8, -40), (16, -34), (34, -44)], w=1.3, a=.4))
     g.append(path([(-26, -8), (-4, -16), (10, 4), (12, 34)], w=1.3, a=.4))
-    # a sleek, fitted performance long-sleeve: slim sleeve hugging the wrist, a thin hem, panel seams and a row of angled dashes
-    g.append(line(-29, 100, 29, 100, w=2.4))
-    g.append(path([(-30, 104), (-31, 360), (-29, 660)], w=3.2, a=.8)); g.append(path([(30, 104), (31, 360), (29, 660)], w=3.2, a=.8))
-    g.append(path([(-15, 112), (-16, 380), (-14, 660)], w=1.2, a=.5)); g.append(path([(15, 112), (16, 380), (14, 660)], w=1.2, a=.5))
-    for yy in range(150, 650, 34):
-        g.append(line(-6, yy + 10, 6, yy - 10, w=1.4))
+    # a fitted performance long-sleeve: a ruched (gathered) wrist, then staggered small lotus-dot rosettes down a slim sleeve
+    for yy in (100, 112, 124):
+        g.append(path([(-30, yy), (0, yy + 6), (30, yy)], w=1.6, a=.3))
+    g.append(path([(-31, 128), (-32, 360), (-29, 660)], w=3.2, a=.8)); g.append(path([(31, 128), (32, 360), (29, 660)], w=3.2, a=.8))
+    for row, yy in enumerate(range(170, 650, 52)):
+        for xx in ((-13, 13) if row % 2 == 0 else (0,)):
+            g.append(circle(xx, yy, 7, w=1.4)); g.append(dotpath([(xx, yy)], w=3))
+            g.append(dotpath([(xx + 14 * math.cos(k * math.pi / 3 + .3), yy + 14 * math.sin(k * math.pi / 3 + .3)) for k in range(6)], w=2))
     write("reach-up", (180, 800), f'<g transform="translate(64 156)">{"".join(g)}</g>')
 
 
