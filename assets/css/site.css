@@ -899,7 +899,11 @@ form[data-form="petition"] .check{margin-bottom:3.8rem}
 .page-shop .sec--head .eyebrow::after{content:"";display:inline-block;width:64px;margin-left:16px;vertical-align:middle;border-top:2px dotted var(--orange)}
 
 /* gallery: the main photograph sits in an offset, layered frame with an embroidered inner edge */
+/* Stay in view while scrolling: the photos stay put beside the purchase column until it ends. .sec clips overflow with `hidden`, which turns it
+   into a scroll container and silently breaks position:sticky, so this one section clips with `clip` instead (same look, no scroll container). */
+.page-shop .sec--head{overflow:clip}
 @media (min-width:821px){.page-shop .sec--head .grid--split > div:first-child{position:sticky;top:calc(var(--header-h) + 28px)}}
+@media (min-width:821px){.page-shop .sec--head .grid--split > div:first-child > .media{margin-top:.3em}}   /* top edge of the photo level with the top of the SHOP letters */
 .page-shop .sec--head .media{overflow:visible}
 .page-shop .sec--head .grid--split > div:first-child > .media{box-shadow:var(--lift);animation:shop-rise .8s ease both}
 .page-shop .sec--head .grid--split > div:first-child > .media::after{content:"";position:absolute;inset:12px;border:1.5px dashed rgba(204,85,0,.45);pointer-events:none}
