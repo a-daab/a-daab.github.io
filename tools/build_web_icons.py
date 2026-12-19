@@ -215,8 +215,37 @@ def hand(ox, oy, sx, tilt, s=1.04):
     return o
 
 
+# an open hand drawn from the same outline as the reaching hands in "How it's made" on the home page (tools/build_motifs.py, reach())
+HAND = [(-29, 96), (-35, 14), (-39, -38), (-40, -70), (-37, -98), (-29, -107), (-21, -98), (-19, -74),
+        (-20, -120), (-12, -133), (-4, -121), (-2, -80), (-2, -136), (7, -146), (16, -135), (17, -80),
+        (20, -116), (28, -127), (35, -116), (35, -68), (38, -40), (44, -30), (58, -40), (72, -60),
+        (81, -64), (84, -54), (72, -24), (52, 8), (36, 34), (29, 96)]
+
+
+def artisan_hand(ox, oy, sx, tilt, sc=.14):
+    def tf(p):
+        x, y = p[0] * sx * sc, (p[1] - 96) * sc
+        c, sn = math.cos(math.radians(tilt)), math.sin(math.radians(tilt))
+        return (ox + x * c - y * sn, oy + x * sn + y * c)
+    o = ""
+    # forearm: two long edges running off the bottom, with bangles at the wrist and a dotted line below them
+    o += line(tf((-30, 96)), tf((-33, 156)), TH, amp=.1) + line(tf((30, 96)), tf((33, 156)), TH, amp=.1)
+    for yy in (110, 124):
+        o += line(tf((-32, yy)), tf((32, yy)), FINE if yy == 110 else TH * .8, amp=.1)
+    o += dotted(tf((-24, 142)), tf((24, 142)), 1.7, .4)
+    # the hand itself: a natural outline with a thumb and four separate fingers
+    o += shape([tf(q) for q in HAND], TH, "#fff", .12)
+    for (x, y) in ((-29, -76), (-11, -90), (7, -98), (27, -88)):                                   # a crease on each finger
+        o += line(tf((x - 7, y)), tf((x + 7, y + 1)), .45, amp=.05, over=0)
+    o += path(smooth([tf(q) for q in [(-30, -30), (-8, -40), (16, -34), (34, -44)]]), .45)         # two long palm lines
+    o += path(smooth([tf(q) for q in [(-26, -8), (-4, -16), (10, 4), (12, 34)]]), .45)
+    cx, cy = tf((4, 26))
+    o += petals(cx, cy, 2.3, 8, .45) + ring(cx, cy, 1.15, .45)                                      # mehndi flower on the palm
+    return o
+
+
 def artisan():
-    return hand(13.8, 32.6, 1, -7) + hand(34.2, 32.6, -1, 7)
+    return artisan_hand(11.8, 38.4, 1, -7) + artisan_hand(36.2, 38.4, -1, 7)
 
 
 def materials():
