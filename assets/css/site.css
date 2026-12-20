@@ -659,12 +659,12 @@ details.how p{margin:.6em 0 0;max-width:58ch}
 .motif.key-mark{position:relative;width:78px;opacity:calc(.12 + var(--p,1) * .78);transform:translate3d(0,calc((1 - var(--p,1)) * 18px),0);transition:none}
 .motifs-pending .motif.key-mark{opacity:.12}
 
-/* Three pillars: flat columns carrying the site's own paisley-stitch and mandala motifs, each grounded by a shadow */
+/* Three pillars: flat columns carrying the site's own paisley-stitch motif, each grounded by a shadow */
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,28px);margin-top:2.6rem}
 .pillar{display:flex;flex-direction:column;align-items:center;height:100%;filter:drop-shadow(0 14px 16px rgba(40,14,0,.38))}
 .pillar-cap{flex:none;width:calc(100% + 14px);height:clamp(14px,1.8vw,22px);border-radius:2px 2px 0 0;background:var(--orange-deep)}
-.pillar-shaft{flex:1 1 auto;position:relative;width:100%;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-  min-height:clamp(260px,30vw,380px);padding:2.2rem 1.4rem;color:#fff;background:var(--orange)}
+.pillar-shaft{flex:1 1 auto;position:relative;width:100%;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;
+  min-height:clamp(260px,30vw,380px);padding:3rem 1.4rem 2.2rem;color:#fff;background:var(--orange)}
 .pillar-trim{position:absolute;left:10px;right:10px;height:16px;opacity:.6;color:#fff;overflow:hidden;pointer-events:none}
 .pillar-trim svg{width:100%;height:100%;display:block}
 .pillar-trim--top{top:12px}
