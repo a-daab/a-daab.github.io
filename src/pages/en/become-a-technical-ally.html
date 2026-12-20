@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import field, actions with context %}
+{% from "macros.html" import field, actions, whitepaper_block with context %}
 {% set path = "become-a-technical-ally" %}
 {% set title = "Become a Technical Ally" %}
 {% set description = "Become a Founding Technical Ally: help build a secure, immutable, open-source programming language for global supply-chain transparency and labeling, inside a survivor-led initiative." %}
@@ -30,7 +30,23 @@
   </div>
 </section>
 
-<section class="sec sec--white" id="apply" style="padding-top:0">
+<section class="sec sec--white" id="whitepaper" style="padding-top:0">
+  <div class="wrap">
+    {{ whitepaper_block() }}
+    <p style="margin-top:1.6rem"><a href="{{ url('whitepaper') }}">Whitepaper page →</a></p>
+  </div>
+</section>
+
+<section class="sec sec--orange sec--tight" id="build">
+  <div class="wrap wrap--narrow" style="margin-left:0;max-width:880px">
+    <span class="eyebrow">BUILD</span>
+    <h2 class="h1">Help build the language.</h2>
+    <p class="statement">Apply to become a Founding Technical Ally and help develop the secure, immutable, open-source TransparaTrade programming language.</p>
+    <div class="btn-row"><a class="btn btn--lg" href="#apply">{{ t('nav.ally') }}</a></div>
+  </div>
+</section>
+
+<section class="sec sec--white" id="apply">
   <div class="wrap">
     <span class="eyebrow">Application</span>
     <h2 class="h1">Tell us about yourself.</h2>
