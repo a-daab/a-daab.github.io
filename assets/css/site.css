@@ -876,8 +876,11 @@ table.plain tr:nth-child(even) td{background:var(--orange-tint)}
 .look .wrap{text-align:center}
 .look__title{margin:0 auto;max-width:18em;font-weight:300;font-size:clamp(2rem,1rem + 4vw,4.2rem);line-height:1.12;color:#fff;text-wrap:balance;text-shadow:0 2px 3px rgba(90,35,0,.2),0 6px 18px rgba(90,35,0,.16)}
 #labels.sec{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px)}
-/* TransparaTrade "The three pillars": the next section's top padding is already zeroed, so trim this one's bottom padding to match */
-#pillars.sec{padding-bottom:clamp(48px,6vw,88px)}
+/* TransparaTrade "The three pillars": room for the stitched divider below, with a bit of air above "The technology" */
+#pillars.sec{padding-bottom:clamp(56px,7vw,100px)}
+/* TransparaTrade "The technology": close the oversized gap to the next section (first pilot) */
+#language.sec{padding-bottom:clamp(48px,6vw,88px)}
+#pilot.sec{padding-top:clamp(48px,6vw,88px)}
 /* TransparaTrade "The first pilot": a real grid row keeps the right column's text level with the left column's body copy, not its eyebrow/heading */
 .pilot-grid{grid-template-rows:auto auto}
 .pilot-head{grid-column:1;grid-row:1}
