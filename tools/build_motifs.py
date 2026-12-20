@@ -1090,6 +1090,32 @@ def dividers():
         mx = cx + 28
         b.append(st(f'<path d="M{mx - 4} 36l4 -5l4 5l-4 5z" stroke-width="1.8"/>', mx - 4))
     write_div(11, "".join(b))
+    # 12 a hemp vine for "Our Story": a running-stitch stem with a sprig of leaves at every node (a pair up and down
+    #    and two pairs that splay out), a bud between sprigs
+    b = []
+
+    def vleaf(bx, by, ang, ln, wd):
+        tx, ty = bx + ln * math.cos(ang), by + ln * math.sin(ang)
+        nx, ny = -math.sin(ang), math.cos(ang)
+        mx, my = bx + ln * .5 * math.cos(ang), by + ln * .5 * math.sin(ang)
+        c1 = (mx + nx * wd, my + ny * wd)
+        c2 = (mx - nx * wd, my - ny * wd)
+        rib = f'<line x1="{bx:.1f}" y1="{by:.1f}" x2="{bx + (tx - bx) * .82:.1f}" y2="{by + (ty - by) * .82:.1f}" stroke-width="1.2"/>'
+        return (f'<path d="M{bx:.1f} {by:.1f}Q{c1[0]:.1f} {c1[1]:.1f} {tx:.1f} {ty:.1f}Q{c2[0]:.1f} {c2[1]:.1f} {bx:.1f} {by:.1f}Z" stroke-width="2.2"/>' + rib)
+
+    x = 8
+    while x < SW - 24:                                                 # the stem: running stitch down the middle
+        b.append(st(f'<line x1="{x}" y1="36" x2="{x + 14}" y2="36" stroke-width="2.4"/>', x))
+        x += 24
+    for k in range(10):
+        cx = 60 + k * 120
+        sprig = "".join(vleaf(cx, 36, sgn * (math.pi / 2) + d, ln, wd)
+                        for sgn in (-1, 1) for d, ln, wd in ((0, 28, 7), (.95, 24, 6), (-.95, 24, 6)))
+        sprig += dotpath([(cx, 36)], w=3.4)
+        b.append(st(sprig, cx - 24))
+        mx = cx + 60
+        b.append(st(f'<path d="M{mx} 28l5 8l-5 8l-5 -8z" stroke-width="1.8"/>' + dotpath([(mx, 36)], w=2.4), mx))
+    write_div(12, "".join(b))
 
 
 
