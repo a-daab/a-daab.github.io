@@ -659,19 +659,24 @@ details.how p{margin:.6em 0 0;max-width:58ch}
 .motif.key-mark{position:relative;width:78px;opacity:calc(.12 + var(--p,1) * .78);transform:translate3d(0,calc((1 - var(--p,1)) * 18px),0);transition:none}
 .motifs-pending .motif.key-mark{opacity:.12}
 
-/* Three pillars: large dimensional columns with the text set inside each shaft */
+/* Three pillars: flat columns carrying the site's own paisley-stitch and mandala motifs, each grounded by a shadow */
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,28px);margin-top:2.6rem}
-.pillar{display:flex;flex-direction:column;align-items:center;height:100%}
-.pillar-cap{flex:none;width:calc(100% + 14px);height:clamp(14px,1.8vw,22px);border-radius:2px 2px 0 0;background:linear-gradient(180deg,#E9895A,var(--orange));box-shadow:0 3px 7px rgba(17,17,17,.22)}
-.pillar-shaft{flex:1 1 auto;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-  min-height:clamp(260px,30vw,380px);padding:2.2rem 1.5rem;color:#fff;
-  background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 10px),linear-gradient(180deg,#D9682E,var(--orange) 45%,var(--orange-deep));
-  box-shadow:inset 2px 0 0 rgba(255,255,255,.22),inset -2px 0 0 rgba(0,0,0,.14)}
-.pillar-shaft .eyebrow{color:#fff;opacity:.85;margin-bottom:.5em}
-.pillar-shaft h3{color:#fff;text-transform:none;letter-spacing:.01em;font-size:1.3rem;margin:0 0 .6em}
-.pillar-shaft p{color:#fff;margin:0;max-width:30ch}
-.pillar-base{flex:none;width:calc(100% + 14px);height:clamp(16px,2vw,24px);border-radius:0 0 2px 2px;background:linear-gradient(180deg,var(--orange),var(--orange-deep));box-shadow:0 8px 14px -4px rgba(17,17,17,.4)}
-@media (max-width:820px){.pillars{grid-template-columns:1fr;gap:1.6rem}.pillar{height:auto}.pillar-shaft{min-height:0}}
+.pillar{display:flex;flex-direction:column;align-items:center;height:100%;filter:drop-shadow(0 14px 16px rgba(40,14,0,.38))}
+.pillar-cap{flex:none;width:calc(100% + 14px);height:clamp(14px,1.8vw,22px);border-radius:2px 2px 0 0;background:var(--orange-deep)}
+.pillar-shaft{flex:1 1 auto;position:relative;width:100%;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  min-height:clamp(260px,30vw,380px);padding:2.2rem 1.4rem;color:#fff;background:var(--orange)}
+.pillar-motif{position:absolute;inset:0;margin:auto;width:58%;aspect-ratio:1;opacity:.2;color:#fff;pointer-events:none}
+.pillar-motif svg{width:100%;height:100%;display:block}
+.pillar-trim{position:absolute;left:10px;right:10px;height:16px;opacity:.6;color:#fff;overflow:hidden;pointer-events:none}
+.pillar-trim svg{width:100%;height:100%;display:block}
+.pillar-trim--top{top:12px}
+.pillar-trim--bottom{bottom:12px}
+.pillar-shaft .eyebrow,.pillar-shaft h3,.pillar-shaft p{position:relative;z-index:1;color:#fff}
+.pillar-shaft .eyebrow{opacity:.85;margin-bottom:.5em}
+.pillar-shaft h3{text-transform:none;letter-spacing:.01em;font-size:1.3rem;margin:0 0 .6em}
+.pillar-shaft p{margin:0;max-width:30ch}
+.pillar-base{flex:none;width:calc(100% + 14px);height:clamp(16px,2vw,24px);border-radius:0 0 2px 2px;background:var(--orange-deep)}
+@media (max-width:820px){.pillars{grid-template-columns:1fr;gap:1.6rem}.pillar{height:auto;filter:drop-shadow(0 10px 12px rgba(40,14,0,.32))}.pillar-shaft{min-height:0}}
 
 /* Proposed Green / Yellow / Red labeling concept — labeled "proposed concept"; these colors appear nowhere else */
 .labels-concept{border:1px dashed rgba(17,17,17,.4);padding:clamp(18px,3vw,32px);margin-top:2rem;max-width:960px}
