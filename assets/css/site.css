@@ -878,6 +878,16 @@ table.plain tr:nth-child(even) td{background:var(--orange-tint)}
 #labels.sec{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px)}
 /* TransparaTrade "The three pillars": the next section's top padding is already zeroed, so trim this one's bottom padding to match */
 #pillars.sec{padding-bottom:clamp(48px,6vw,88px)}
+/* TransparaTrade "The first pilot": a real grid row keeps the right column's text level with the left column's body copy, not its eyebrow/heading */
+.pilot-grid{grid-template-rows:auto auto}
+.pilot-head{grid-column:1;grid-row:1}
+.pilot-grid > p:nth-of-type(1){grid-column:1;grid-row:2}
+.pilot-grid > p:nth-of-type(2){grid-column:2;grid-row:2}
+@media (max-width:820px){
+  .pilot-head,.pilot-grid > p:nth-of-type(1),.pilot-grid > p:nth-of-type(2){grid-column:1}
+  .pilot-grid > p:nth-of-type(1){grid-row:2}
+  .pilot-grid > p:nth-of-type(2){grid-row:3}
+}
 .look__line{margin:clamp(18px,2.4vw,32px) auto 0;max-width:30em;font-weight:300;font-size:clamp(1.2rem,.9rem + 1.3vw,1.9rem);line-height:1.35;color:#fff;text-wrap:balance;text-shadow:0 2px 3px rgba(90,35,0,.2),0 6px 18px rgba(90,35,0,.16)}
 
 /* End Modern Slavery Now!: section padding trimmed by about two fifths (banner keeps room for its stitched border) */
