@@ -3,30 +3,9 @@
 {% set path = "supply-chain" %}
 {% set title = "The Supply Chain" %}
 {% set description = "The transparent supply chain behind YOGAMATY™: two material journeys — natural hemp and reclaimed sari textiles — meeting at the loom, every production stage, what will be recorded at each, and the planned documentation framework." %}
-{% macro stage_row(t) %}
-<li class="sc-stage" id="stage-{{ t.id|lower }}">
-  <span class="sc-stage__id" aria-hidden="true">{{ t.id }}</span>
-  <div>
-    <h4><span class="sr-only">{{ t.id }} — </span>{{ t.name.en }}</h4>
-    <p>{{ t.records.en }}</p>
-    <p class="sc-stage__tags">
-      <span class="tag">planned</span>
-      {% if t.powered == false %}<span class="tag">No electricity</span>
-      {% elif t.powered == true %}<span class="tag tag--on">Uses electricity</span>
-      {% elif t.powered == 'may' %}<span class="tag tag--on">May use electricity</span>{% endif %}
-      {% if t.powered == 'confirm' %}<span class="tag">Electricity use to be confirmed</span>{% endif %}
-    </p>
-  </div>
-</li>
-{% endmacro %}
-{% macro chain_panel(id, chain_id, kicker, title) %}
-{% set c = (tiers.chains | selectattr('id', 'equalto', chain_id) | list)[0] %}
-<section class="sc-panel" id="panel-{{ id }}" aria-labelledby="ph-{{ id }}" hidden>
-  <span class="eyebrow">{{ kicker }}</span>
-  <h3 id="ph-{{ id }}">{{ title }}</h3>
-  <p class="lede">{{ c.intro.en }}</p>
-  <ol class="sc-stages">{% for tier in c.tiers %}{{ stage_row(tier) }}{% endfor %}</ol>
-  <p class="small">Every stage above is <strong>planned</strong>: records are published batch by batch in the <a href="{{ url('explorer') }}">Supply-Chain Explorer</a>.</p>
+{% macro chain_panel(id) %}
+<section class="sc-panel" id="panel-{{ id }}" hidden>
+  <p class="lede">DATA COMING SOON</p>
 </section>
 {% endmacro %}
 {% block main %}
@@ -74,18 +53,12 @@
       </div>
 
       <div class="sc__detail" id="sc-detail" aria-live="polite">
-        {{ chain_panel('hemp', 'A', 'Material one', 'Natural hemp') }}
-        {{ chain_panel('sari', 'B', 'Material two', 'Reclaimed sari textiles') }}
-        <section class="sc-panel" id="panel-purchase" aria-labelledby="ph-purchase" hidden>
-          <span class="eyebrow">Where the two materials meet the customer</span>
-          <h3 id="ph-purchase">Consumer purchase</h3>
-          <p class="lede">The consumer pre-purchases YOGAMATY through yogamaty.com. That purchase helps provide the working capital needed to start production, and connects one consumer with one individual artisan production opportunity.</p>
-          <p><strong>It is a purchase, not a donation and not a loan.</strong> The way it is organized is meant to create a more direct, transparent and equitable relationship between the consumer and the people whose labor produces the piece.</p>
-          <p>We hope to deliver within 60 days of the original pre-purchase. That is a proposed target, not yet a guaranteed commitment. See <a href="{{ url('shipping-and-delivery') }}">Shipping and Delivery</a> and <a href="{{ url('how-it-works') }}">How It Works</a>.</p>
-        </section>
-        {{ chain_panel('weaving', 'C', 'Where the two materials meet', 'Weaving by independent artisans') }}
-        {{ chain_panel('finishing', 'D', 'Goldhunga, Nepal', 'Finishing') }}
-        {{ chain_panel('distribution', 'E', 'Under the working fulfillment plan', 'Distribution') }}
+        {{ chain_panel('hemp') }}
+        {{ chain_panel('sari') }}
+        {{ chain_panel('purchase') }}
+        {{ chain_panel('weaving') }}
+        {{ chain_panel('finishing') }}
+        {{ chain_panel('distribution') }}
       </div>
     </div>
   </div>
