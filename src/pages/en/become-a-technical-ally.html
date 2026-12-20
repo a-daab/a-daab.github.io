@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import field, actions, whitepaper_block with context %}
+{% from "macros.html" import field, whitepaper_block with context %}
 {% set path = "become-a-technical-ally" %}
 {% set title = "Become a Technical Ally" %}
 {% set description = "Become a Founding Technical Ally: help build a secure, immutable, open-source programming language for global supply-chain transparency and labeling, inside a survivor-led initiative." %}
@@ -13,7 +13,7 @@
   {{ stitch_divider(1, "page") }}
 </section>
 
-<section class="sec sec--white" id="program">
+<section class="sec sec--white" id="program" style="padding-bottom:clamp(24px,4vw,56px)">
   <div class="wrap grid grid--split" style="align-items:start">
     <div>
       <span class="eyebrow">The program</span>
@@ -91,6 +91,5 @@
     </form>
   </div>
 </section>
-{{ actions('white') }}
 {% endblock %}
 {% block scripts %}<script src="/assets/js/forms.js?v={{ year }}-2" defer></script>{% endblock %}
