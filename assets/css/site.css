@@ -878,7 +878,7 @@ table.plain tr:nth-child(even) td{background:var(--orange-tint)}
 .look__title{margin:0 auto;max-width:18em;font-weight:300;font-size:clamp(2rem,1rem + 4vw,4.2rem);line-height:1.12;color:#fff;text-wrap:balance;text-shadow:0 2px 3px rgba(90,35,0,.2),0 6px 18px rgba(90,35,0,.16)}
 #labels.sec{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px)}
 /* TransparaTrade "The three pillars": padding balanced against #language's top padding so the stitched divider between them sits level, not hugging either side — extra room above it clears the pillars' own drop-shadow */
-#pillars.sec{padding-bottom:clamp(140px,15vw,180px)}
+#pillars.sec{padding-bottom:clamp(180px,19vw,230px)}
 /* TransparaTrade "The technology": close the oversized gap to the next section (first pilot) */
 #language.sec{padding-top:clamp(72px,8vw,100px);padding-bottom:clamp(48px,6vw,88px)}
 #pilot.sec{padding-top:clamp(48px,6vw,88px)}
